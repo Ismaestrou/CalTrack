@@ -1,0 +1,18 @@
+{
+  "name": "caltrack-catalog-service",
+  "version": "0.1.0",
+  "description": "CalTrack Product Catalog Service: barcode lookup, Open Food Facts adapter and product cache",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

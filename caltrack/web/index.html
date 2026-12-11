@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="CalTrack: scan food barcodes, log portions and track daily calories and macros.">
+  <meta name="theme-color" content="#14513a">
+  <title>CalTrack · Scan it. Track it. Reach your goals.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314513a'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23d9f99d' font-family='sans-serif' font-weight='700'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/dist/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#/dashboard"><span class="logo-mark" aria-hidden="true">C</span>CalTrack</a>
+    <nav id="nav" class="nav" aria-label="Main" hidden>
+      <a href="#/dashboard"><span class="nav-ico" aria-hidden="true">◐</span>Today</a>
+      <a href="#/scan"><span class="nav-ico" aria-hidden="true">▥</span>Scan</a>
+      <a href="#/diary"><span class="nav-ico" aria-hidden="true">≡</span>Diary</a>
+      <a href="#/goals"><span class="nav-ico" aria-hidden="true">◎</span>Goals</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="card">CalTrack needs JavaScript to run.</p></noscript>
+  </main>
+
+  <footer class="footer">
+    Product data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL).
+    Nutrition values are estimates, not medical advice.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

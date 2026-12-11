@@ -1,0 +1,75 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: caltrack
+          POSTGRES_PASSWORD: caltrack
+          POSTGRES_DB: caltrack
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U caltrack" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://caltrack:caltrack@localhost:5432/caltrack
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Web client (TypeScript build)
+        working-directory: web
+        run: npm ci && npm run build
+
+      - name: Catalog service tests
+        working-directory: catalog-service
+        run: npm ci && npm test
+
+      - name: Gateway tests
+        working-directory: gateway
+        run: npm ci && npm test
+
+      - name: Diary service tests
+        working-directory: diary-service
+        run: pip install -r requirements-dev.txt && pytest -q
+
+  images:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build images
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          docker build -t ghcr.io/$OWNER/caltrack-gateway:${{ github.sha }} -f gateway/Dockerfile .
+          docker build -t ghcr.io/$OWNER/caltrack-diary:${{ github.sha }} diary-service
+          docker build -t ghcr.io/$OWNER/caltrack-catalog:${{ github.sha }} catalog-service
+
+      - name: Push images to GitHub Container Registry (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          for svc in gateway diary catalog; do
+            docker tag ghcr.io/$OWNER/caltrack-$svc:${{ github.sha }} ghcr.io/$OWNER/caltrack-$svc:latest
+            docker push ghcr.io/$OWNER/caltrack-$svc:${{ github.sha }}
+            docker push ghcr.io/$OWNER/caltrack-$svc:latest
+          done

@@ -1,0 +1,21 @@
+{
+  "name": "caltrack-gateway",
+  "version": "0.1.0",
+  "description": "CalTrack API Gateway: main entry point, JWT authentication, identity and routing",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1",
+    "swagger-ui-dist": "^5.18.2"
+  }
+}
